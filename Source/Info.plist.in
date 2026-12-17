@@ -24,6 +24,46 @@
 	<string>@VERSION@</string>
 	<key>IOKitPersonalities</key>
 	<dict>
+		<key>MT7902 Bluetooth 0489:E156</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.apple.driver.AppleUSBHostMergeProperties</string>
+			<key>IOClass</key>
+			<string>AppleUSBHostMergeProperties</string>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>IOProviderMergeProperties</key>
+			<dict>
+				<key>idProduct</key>
+				<integer>57560</integer>
+				<key>idVendor</key>
+				<integer>1161</integer>
+			</dict>
+			<key>idProduct</key>
+			<integer>57686</integer>
+			<key>idVendor</key>
+			<integer>1161</integer>
+		</dict>
+		<key>MT7902 Bluetooth 0E8D:1EDE</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.apple.driver.AppleUSBHostMergeProperties</string>
+			<key>IOClass</key>
+			<string>AppleUSBHostMergeProperties</string>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>IOProviderMergeProperties</key>
+			<dict>
+				<key>idProduct</key>
+				<integer>57560</integer>
+				<key>idVendor</key>
+				<integer>1161</integer>
+			</dict>
+			<key>idProduct</key>
+			<integer>7902</integer>
+			<key>idVendor</key>
+			<integer>3725</integer>
+		</dict>
 		<key>MT7902 Bluetooth 13D3:3579</key>
 		<dict>
 			<key>CFBundleIdentifier</key>
@@ -41,6 +81,66 @@
 			</dict>
 			<key>idProduct</key>
 			<integer>13689</integer>
+			<key>idVendor</key>
+			<integer>5075</integer>
+		</dict>
+		<key>MT7902 Bluetooth 13D3:3580</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.apple.driver.AppleUSBHostMergeProperties</string>
+			<key>IOClass</key>
+			<string>AppleUSBHostMergeProperties</string>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>IOProviderMergeProperties</key>
+			<dict>
+				<key>idProduct</key>
+				<integer>57560</integer>
+				<key>idVendor</key>
+				<integer>1161</integer>
+			</dict>
+			<key>idProduct</key>
+			<integer>13696</integer>
+			<key>idVendor</key>
+			<integer>5075</integer>
+		</dict>
+		<key>MT7902 Bluetooth 13D3:3594</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.apple.driver.AppleUSBHostMergeProperties</string>
+			<key>IOClass</key>
+			<string>AppleUSBHostMergeProperties</string>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>IOProviderMergeProperties</key>
+			<dict>
+				<key>idProduct</key>
+				<integer>57560</integer>
+				<key>idVendor</key>
+				<integer>1161</integer>
+			</dict>
+			<key>idProduct</key>
+			<integer>13716</integer>
+			<key>idVendor</key>
+			<integer>5075</integer>
+		</dict>
+		<key>MT7902 Bluetooth 13D3:3596</key>
+		<dict>
+			<key>CFBundleIdentifier</key>
+			<string>com.apple.driver.AppleUSBHostMergeProperties</string>
+			<key>IOClass</key>
+			<string>AppleUSBHostMergeProperties</string>
+			<key>IOProviderClass</key>
+			<string>IOUSBHostDevice</string>
+			<key>IOProviderMergeProperties</key>
+			<dict>
+				<key>idProduct</key>
+				<integer>57560</integer>
+				<key>idVendor</key>
+				<integer>1161</integer>
+			</dict>
+			<key>idProduct</key>
+			<integer>13718</integer>
 			<key>idVendor</key>
 			<integer>5075</integer>
 		</dict>

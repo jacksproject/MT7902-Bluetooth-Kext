@@ -43,7 +43,7 @@ Use either the full kext or the plist-only one, not both.
 
 ## Different USB ID
 
-Only `13D3:3579` is included. Find yours with `ioreg -p IOUSB -l -w0 | grep -E '"(idVendor|idProduct)"'` (decimal), then:
+Included: `13D3:3579`, `13D3:3580`, `13D3:3594`, `13D3:3596`, `0489:E156`, `0E8D:1EDE` (the MT7902 Bluetooth IDs listed in Linux btusb patches). Find yours with `ioreg -p IOUSB -l -w0 | grep -E '"(idVendor|idProduct)"'` (decimal), then:
 
 ```sh
 sh Tools/make-personality.sh <vid-hex> <pid-hex>
