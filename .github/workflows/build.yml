@@ -1,0 +1,84 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Static checks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Shellcheck
+        run: shellcheck -S warning build.sh setup-bluetooth.sh Tools/*.sh
+      - name: Fetch MacKernelSDK (pinned)
+        run: |
+          git clone https://github.com/acidanthera/MacKernelSDK "$RUNNER_TEMP/MacKernelSDK"
+          git -C "$RUNNER_TEMP/MacKernelSDK" checkout --quiet "$(tr -d ' \n' < MACKERNELSDK_REF)"
+      - name: Plists, firmware hash, cross-compile
+        run: sh Tools/check.sh "$RUNNER_TEMP/MacKernelSDK"
+
+  build:
+    name: Build MT7902BT.kext
+    needs: check
+    runs-on: macos-15
+    permissions:
+      contents: write   # only used to publish a release on v* tags
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Tag must match VERSION
+        if: startsWith(github.ref, 'refs/tags/v')
+        run: |
+          [ "$GITHUB_REF_NAME" = "v$(tr -d ' \n' < VERSION)" ] || { echo "tag $GITHUB_REF_NAME does not match VERSION file"; exit 1; }
+
+      - name: Build kext
+        run: bash ./build.sh
+
+      - name: Verify kext
+        run: |
+          K=build/MT7902BT.kext
+          plutil -lint "$K/Contents/Info.plist"
+          lipo -info "$K/Contents/MacOS/MT7902BT"
+          # the kmod name must match the bundle identifier
+          strings "$K/Contents/MacOS/MT7902BT" | grep -x "com.hackintosh.MT7902BT"
+          # only kernel/IOKit symbols may stay undefined
+          nm -u "$K/Contents/MacOS/MT7902BT" | sed -n '1,200p'
+
+      - name: Package
+        id: pkg
+        run: |
+          VER="$(tr -d ' \n' < VERSION)"
+          P="MT7902BT-$VER"
+          mkdir -p "dist/$P"
+          cp -R build/MT7902BT.kext "dist/$P/"
+          cp -R Prebuilt "dist/$P/"
+          cp -R Firmware Tools EFI-Snippets Licenses "dist/$P/"
+          cp setup-bluetooth.sh README.md LICENSE VERSION "dist/$P/"
+          (cd dist && zip -qry "../$P.zip" "$P")
+          (cd build && zip -qry "../MT7902BT-kext-only-$VER.zip" MT7902BT.kext)
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MT7902BT-${{ steps.pkg.outputs.ver }}
+          path: |
+            MT7902BT-${{ steps.pkg.outputs.ver }}.zip
+            MT7902BT-kext-only-${{ steps.pkg.outputs.ver }}.zip
+
+      - name: Publish release (tags only)
+        if: startsWith(github.ref, 'refs/tags/v')
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" \
+            --title "MT7902BT $GITHUB_REF_NAME" --generate-notes \
+            "MT7902BT-${{ steps.pkg.outputs.ver }}.zip" \
+            "MT7902BT-kext-only-${{ steps.pkg.outputs.ver }}.zip"
