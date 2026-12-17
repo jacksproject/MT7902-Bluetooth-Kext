@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!--
+  MT7902BT: entries to merge into EFI/OC/config.plist (ProperTree / OCAT: copy the
+  values, do not replace the file). OpenCore does not read this file as it is.
+
+  Full kext (built by this repo):  use "Kernel -> Add" below. The kext writes the
+  two NVRAM values itself, nothing else to add.
+  Plist-only kext (Prebuilt/):      same "Kernel -> Add" entry but with an empty
+  ExecutablePath, AND the NVRAM entries below are required (it cannot write NVRAM).
+-->
+<plist version="1.0">
+<dict>
+	<key>Kernel -> Add (order matters: Lilu, BlueToolFixup, MT7902BT)</key>
+	<array>
+		<dict>
+			<key>Arch</key><string>x86_64</string>
+			<key>BundlePath</key><string>Lilu.kext</string>
+			<key>Comment</key><string>Lilu</string>
+			<key>Enabled</key><true/>
+			<key>ExecutablePath</key><string>Contents/MacOS/Lilu</string>
+			<key>MaxKernel</key><string></string>
+			<key>MinKernel</key><string></string>
+			<key>PlistPath</key><string>Contents/Info.plist</string>
+		</dict>
+		<dict>
+			<key>Arch</key><string>x86_64</string>
+			<key>BundlePath</key><string>BlueToolFixup.kext</string>
+			<key>Comment</key><string>BlueToolFixup (BrcmPatchRAM 2.7.2; setup-bluetooth.sh patches one byte on macOS 26)</string>
+			<key>Enabled</key><true/>
+			<key>ExecutablePath</key><string>Contents/MacOS/BlueToolFixup</string>
+			<key>MaxKernel</key><string></string>
+			<key>MinKernel</key><string></string>
+			<key>PlistPath</key><string>Contents/Info.plist</string>
+		</dict>
+		<dict>
+			<key>Arch</key><string>x86_64</string>
+			<key>BundlePath</key><string>MT7902BT.kext</string>
+			<key>Comment</key><string>MT7902 Bluetooth: USB ID mask + NVRAM (full kext)</string>
+			<key>Enabled</key><true/>
+			<key>ExecutablePath</key><string>Contents/MacOS/MT7902BT</string>
+			<key>MaxKernel</key><string></string>
+			<key>MinKernel</key><string></string>
+			<key>PlistPath</key><string>Contents/Info.plist</string>
+		</dict>
+	</array>
+	<key>NVRAM -> Add -> 7C436110-AB2A-4BBB-A880-FE41995C9F82 (only needed for the plist-only kext)</key>
+	<dict>
+		<key>bluetoothInternalControllerInfo</key>
+		<data>AAAAAAAAAAAAAAAAAAA=</data>
+		<key>bluetoothExternalDongleFailed</key>
+		<data>AA==</data>
+	</dict>
+	<key>NVRAM -> Delete -> 7C436110-AB2A-4BBB-A880-FE41995C9F82 (only with the entries above)</key>
+	<array>
+		<string>bluetoothInternalControllerInfo</string>
+		<string>bluetoothExternalDongleFailed</string>
+	</array>
+</dict>
+</plist>
